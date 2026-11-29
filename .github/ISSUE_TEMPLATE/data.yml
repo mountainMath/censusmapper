@@ -1,0 +1,48 @@
+name: Data problem
+description: A census value, boundary or variable looks wrong or is missing.
+title: "[Data]: "
+labels: ["data", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Census data has some quirks that can look like errors: Statistics Canada rounds counts, suppresses small areas, and changes boundaries and definitions between census years. The details below help check whether a value comes from the source data or from CensusMapper.
+  - type: input
+    id: map_url
+    attributes:
+      label: Link
+      description: URL of the map showing the problem, or the API request.
+      placeholder: https://censusmapper.ca/maps/...
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset / census year
+      placeholder: e.g. CA21, CA16
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Region(s)
+      description: Region name and, if you know it, the geographic level and ID.
+      placeholder: e.g. Vancouver (CSD 5915022), dissemination area 59150123
+    validations:
+      required: true
+  - type: input
+    id: variable
+    attributes:
+      label: Variable(s)
+      description: Variable name or vector ID.
+      placeholder: e.g. v_CA21_1 Population, 2021
+  - type: textarea
+    id: problem
+    attributes:
+      label: What looks wrong?
+      description: What value or boundary you see, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Comparison source
+      description: If you compared against Statistics Canada or another source, link it here.

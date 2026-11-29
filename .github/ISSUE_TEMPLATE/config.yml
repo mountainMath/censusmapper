@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/mountainMath/censusmapper/discussions
+    about: Ask how to do something, or float an idea before filing a feature request.
+  - name: cancensus R package
+    url: https://github.com/mountainMath/cancensus/issues
+    about: Problems with the cancensus R package belong in its own repository.
+  - name: Documentation
+    url: https://github.com/mountainMath/censusmapper/tree/main/docs
+    about: Guides for the maps, the map editor, the API and the MCP server.

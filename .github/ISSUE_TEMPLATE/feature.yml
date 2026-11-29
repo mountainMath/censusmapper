@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest a new feature or an improvement.
+title: "[Feature]: "
+labels: ["feature", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Not sure yet? You can also start in [Discussions](https://github.com/mountainMath/censusmapper/discussions).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web maps
+        - Map editor
+        - API
+        - MCP server / AI assistant tools
+        - Data coverage (new datasets or variables)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task or question behind the request. This matters more than the specific solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: How you picture it working.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds
+      description: How you do it today, if at all.

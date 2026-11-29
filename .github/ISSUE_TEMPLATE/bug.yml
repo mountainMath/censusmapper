@@ -1,0 +1,53 @@
+name: Bug report
+description: Something on CensusMapper doesn't work the way it should.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Issues are **public**, so never include your API key or other private information.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Web map
+        - Map editor
+        - API
+        - MCP server / AI assistant tools
+        - Website / account
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: map_url
+    attributes:
+      label: Link
+      description: URL of the map or page where it happened, or the API endpoint you called.
+      placeholder: https://censusmapper.ca/maps/...
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click on ...
+        3. See ...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: e.g. Firefox 135 on macOS, Chrome on Android
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or error messages
+      description: Drag screenshots in here, or paste error output. Remove any API keys first.

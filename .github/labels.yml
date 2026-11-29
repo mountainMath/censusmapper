@@ -1,0 +1,40 @@
+# Labels for this repository. Apply with: ./scripts/sync-labels.sh
+- name: bug
+  color: d73a4a
+  description: Something doesn't work as it should
+- name: data
+  color: 0e8a16
+  description: Census values, boundaries or variables
+- name: feature
+  color: a2eeef
+  description: New feature or improvement
+- name: question
+  color: d876e3
+  description: Usage question (consider Discussions)
+- name: docs
+  color: 0075ca
+  description: Documentation
+- name: api
+  color: 5319e7
+  description: CensusMapper API
+- name: mcp
+  color: 1d76db
+  description: MCP server / AI assistant tools
+- name: maps
+  color: fbca04
+  description: Web maps and map editor
+- name: triage
+  color: ededed
+  description: Not yet reviewed
+- name: upstream
+  color: c5def5
+  description: Comes from the source data (e.g. Statistics Canada), not CensusMapper
+- name: fixed-pending-release
+  color: bfd4f2
+  description: Fixed, waiting to be deployed
+- name: duplicate
+  color: cfd3d7
+  description: Already reported
+- name: wontfix
+  color: ffffff
+  description: Won't be changed
