@@ -5,6 +5,9 @@
 - name: data
   color: 0e8a16
   description: Census values, boundaries or variables
+- name: ux
+  color: f9d0c4
+  description: Works as built, but confusing or hard to use
 - name: feature
   color: a2eeef
   description: New feature or improvement

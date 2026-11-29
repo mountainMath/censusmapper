@@ -1,0 +1,57 @@
+name: Feedback
+description: Something broke, behaved unexpectedly or was hard to figure out. Not sure which form fits? Use this one.
+title: "[Feedback]: "
+labels: ["triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! You don't need to know whether it's a bug or a design problem. Just describe what happened.
+
+        Issues are **public**, so never include your API key or other private information.
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What were you trying to do, and what happened?
+      description: What you were trying to do matters as much as what went wrong. It helps tell a bug apart from something that's just hard to find.
+      placeholder: |
+        I wanted to compare two census years, so I ... but then ...
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: This feels like...
+      description: Optional, just a hint.
+      options:
+        - Something broken
+        - Something confusing
+        - Something missing
+        - Not sure
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      options:
+        - Web map
+        - Map editor
+        - API
+        - MCP server / AI assistant tools
+        - Website / account
+        - Other
+  - type: input
+    id: map_url
+    attributes:
+      label: Link
+      description: URL of the map or page, or the API endpoint you called.
+      placeholder: https://censusmapper.ca/maps/...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: e.g. Firefox 135 on macOS, Chrome on Android
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or error messages
+      description: Drag screenshots in here, or paste error output. Remove any API keys first.
