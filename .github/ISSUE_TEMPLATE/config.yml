@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/mountainMath/cancensus/issues
     about: Problems with the cancensus R package belong in its own repository.
   - name: Documentation
-    url: https://github.com/mountainMath/censusmapper/tree/main/docs
+    url: https://docs.censusmapper.ca
     about: Guides for the maps, the map editor, the API and the MCP server.
