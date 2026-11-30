@@ -1,0 +1,306 @@
+/* Styling for docs.censusmapper.ca. Colours and sizes follow the CensusMapper
+   web app (Tailwind's gray scale and blue links), in particular its navbar
+   and About page. */
+
+:root {
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --blue-50: #eff6ff;
+  --blue-400: #60a5fa;
+  --blue-600: #2563eb;
+  --blue-800: #1e40af;
+  --topbar-height: 64px;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: calc(var(--topbar-height) + 1rem); }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--gray-700);
+  background: #fff;
+}
+
+/* Top bar, as the app's navbar */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--topbar-height);
+  padding: 0 1rem;
+  background: var(--gray-800);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  color: var(--gray-400);
+  font-weight: 400;
+}
+
+.topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.topbar-links a {
+  color: var(--gray-200);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.topbar-links a:hover { color: #fff; }
+
+.topbar-links .button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--gray-500);
+  border-radius: 0.375rem;
+}
+
+.topbar-links .button:hover { border-color: var(--gray-300); }
+
+/* Sidebar, as the About page's contents */
+
+.layout { display: flex; }
+
+.sidebar {
+  flex: 0 0 16rem;
+  background: var(--gray-800);
+  color: #fff;
+}
+
+.nav {
+  position: sticky;
+  top: var(--topbar-height);
+  padding: 2rem 1rem;
+}
+
+.nav summary { display: none; }
+
+.nav-heading {
+  margin: 0 0 1rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+}
+
+.nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav li + li { margin-top: 0.25rem; }
+
+.nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--gray-400);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: #fff;
+  background: var(--gray-700);
+}
+
+.nav a.active {
+  color: #fff;
+  font-weight: 500;
+  background: var(--gray-700);
+}
+
+.nav a.active::before {
+  content: "›";
+  margin-right: 0.4rem;
+  color: var(--blue-400);
+}
+
+/* Page content */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2.5rem 3rem 3rem;
+}
+
+h1, h2, h3, h4 {
+  color: var(--gray-900);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p, ul, ol, table, pre, blockquote { margin: 0 0 1rem; }
+
+li + li { margin-top: 0.25rem; }
+
+a {
+  color: var(--blue-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover { color: var(--blue-800); }
+
+strong { color: var(--gray-900); font-weight: 600; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 0.5rem;
+  background: var(--gray-50);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+blockquote {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--blue-400);
+  border-radius: 0 0.375rem 0.375rem 0;
+  background: var(--blue-50);
+}
+
+blockquote > :last-child { margin-bottom: 0; }
+
+table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--gray-200);
+  background: var(--gray-50);
+  color: var(--gray-700);
+  font-weight: 600;
+  text-align: left;
+}
+
+td {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: var(--gray-50); }
+
+img { max-width: 100%; }
+
+.page-footer {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray-100);
+  font-size: 0.875rem;
+}
+
+.page-footer a { color: var(--gray-500); }
+.page-footer a:hover { color: var(--blue-800); }
+
+/* Small screens: the sidebar becomes a collapsible menu under the top bar */
+
+@media (max-width: 1023px) {
+  .layout { display: block; }
+
+  .nav {
+    position: static;
+    padding: 0;
+  }
+
+  .nav summary {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--gray-700);
+    color: var(--gray-200);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .nav-heading { display: none; }
+
+  .nav ul { padding: 0 0.5rem 0.75rem; }
+
+  .content { padding: 1.5rem 1.25rem 2.5rem; }
+
+  .brand-sub { display: none; }
+}
+
+@media (max-width: 480px) {
+  .topbar-links .button { display: none; }
+}

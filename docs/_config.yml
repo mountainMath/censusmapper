@@ -1,0 +1,38 @@
+# Jekyll settings for the docs site at https://docs.censusmapper.ca,
+# built by GitHub Pages from this folder.
+#
+# English pages live at the top level, French translations under fr/ with
+# the same file names. Every page needs both versions so the language switch
+# in the header lands on the matching page. Pages need no front matter: the
+# layout and language come from the defaults below, and each page's title
+# from its first heading.
+
+title: CensusMapper
+description: Documentation for CensusMapper, maps of Canadian census data.
+url: https://docs.censusmapper.ca
+repository: mountainMath/censusmapper
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+# GitHub Pages turns most of these on by default; listing them keeps local
+# builds the same.
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      lang: en
+  - scope:
+      path: "fr"
+    values:
+      lang: fr

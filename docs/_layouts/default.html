@@ -1,0 +1,70 @@
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.ui[lang] -%}
+{%- if lang == "fr" -%}
+  {%- assign prefix = "/fr" -%}
+  {%- assign other_url = page.url | remove_first: "/fr" -%}
+  {%- assign other_lang = "en" -%}
+{%- else -%}
+  {%- assign prefix = "" -%}
+  {%- capture other_url -%}/fr{{ page.url }}{%- endcapture -%}
+  {%- assign other_lang = "fr" -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" href="{{ '/assets/img/logo.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}">
+  <link rel="alternate" hreflang="{{ other_lang }}" href="{{ other_url | absolute_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ prefix }}/">
+      <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="" width="32" height="32">
+      <span>CensusMapper</span>
+      <span class="brand-sub">{{ t.docs }}</span>
+    </a>
+    <nav class="topbar-links">
+      <a class="lang" href="{{ other_url | relative_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" title="{{ t.other_lang }}">{{ t.other_lang_short }}</a>
+      <a class="button" href="{{ t.app_url }}">{{ t.open_app }}</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <details class="nav" open>
+        <summary>{{ t.menu }}</summary>
+        <p class="nav-heading">{{ t.contents }}</p>
+        <ul>
+          {%- for item in site.data.nav -%}
+            {%- if item.page == "README.md" -%}
+              {%- capture href -%}{{ prefix }}/{%- endcapture -%}
+            {%- else -%}
+              {%- capture href -%}{{ prefix }}/{{ item.page | replace: ".md", ".html" }}{%- endcapture -%}
+            {%- endif %}
+          <li><a href="{{ href | relative_url }}"{% if href == page.url %} class="active" aria-current="page"{% endif %}>{{ item[lang] }}</a></li>
+          {%- endfor %}
+        </ul>
+      </details>
+    </aside>
+
+    <main class="content">
+      <article>
+        {{ content }}
+      </article>
+      <footer class="page-footer">
+        <a href="https://github.com/{{ site.repository }}/edit/main/docs/{{ page.path }}">{{ t.edit }}</a>
+        <a href="https://github.com/{{ site.repository }}/issues/new/choose">{{ t.report }}</a>
+      </footer>
+    </main>
+  </div>
+  <script>
+    // On small screens the contents start collapsed.
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      document.querySelector("details.nav").removeAttribute("open");
+    }
+  </script>
+</body>
+</html>

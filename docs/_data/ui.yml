@@ -1,0 +1,21 @@
+# Interface text of the docs layout.
+en:
+  docs: Documentation
+  contents: Contents
+  open_app: Open CensusMapper
+  app_url: https://censusmapper.ca
+  other_lang: Français
+  other_lang_short: FR
+  edit: Edit this page
+  report: Report a problem
+  menu: Menu
+fr:
+  docs: Documentation
+  contents: Sommaire
+  open_app: Ouvrir CensusMapper
+  app_url: https://censusmapper.ca/?lang=fr
+  other_lang: English
+  other_lang_short: EN
+  edit: Modifier cette page
+  report: Signaler un problème
+  menu: Menu

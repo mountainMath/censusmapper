@@ -1,0 +1,22 @@
+# Sidebar navigation. `page` is the file name, the same in both languages.
+- page: README.md
+  en: Overview
+  fr: Aperçu
+- page: getting-started.md
+  en: Getting started
+  fr: Premiers pas
+- page: map-editor.md
+  en: Map editor
+  fr: Éditeur de cartes
+- page: api.md
+  en: API
+  fr: API
+- page: mcp.md
+  en: MCP server
+  fr: Serveur MCP
+- page: census-data.md
+  en: Understanding census data
+  fr: Comprendre les données du recensement
+- page: reporting.md
+  en: Reporting problems
+  fr: Signaler un problème
